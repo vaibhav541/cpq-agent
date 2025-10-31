@@ -46,7 +46,7 @@ async def collect_requirements_activity(state: Dict[str, Any]) -> Dict[str, Any]
     # Validate required fields based on product configuration
     required_fields = [
         field_name for field_name, field_config in product_config.requirements.items()
-        if field_config.get('required', False)
+        if field_config.required
     ]
     
     missing_fields = [f for f in required_fields if not requirements.get(f)]
@@ -85,10 +85,16 @@ async def select_config_activity(state: Dict[str, Any]) -> Dict[str, Any]:
     selector = load_selector_for_product(product_config)
     
     # Use product-specific selector
-    configuration = selector.select_configuration(requirements)
+    result = selector.select_configuration(requirements)
     
-    if not configuration:
+    if not result:
         raise ValueError(f"No matching {product_type} configuration found for requirements")
+    
+    # Extract configuration from result (may be dict with 'configuration' key or just the config)
+    if isinstance(result, dict) and 'configuration' in result:
+        configuration = result['configuration']
+    else:
+        configuration = result
     
     state['configuration'] = configuration
     activity.logger.info(f"Configuration selected: {configuration}")
@@ -230,13 +236,14 @@ async def persist_activity(state: Dict[str, Any]) -> Dict[str, Any]:
     
     # Create QuoteWorkflowState from dict
     customer = CustomerInfo(**state.get('customer', {'name': 'Customer', 'company': 'Company'}))
-    requirements = RequirementsState(**state['requirements'])
-    configuration = ConfigurationState(**state['configuration'])
+    requirements = RequirementsState(product_type=product_type, **state['requirements'])
+    configuration = ConfigurationState(product_type=product_type, **state['configuration'])
     
     bom = [BOMItem(**item) for item in state['bom']]
     pricing = PricingState(**state['pricing'])
     
     quote_state = QuoteWorkflowState(
+        product_type=product_type,
         customer=customer,
         requirements=requirements,
         configuration=configuration,

@@ -15,16 +15,6 @@ This project implements a production-ready CPQ system that:
 - **Produces professional quotes** in JSON and Markdown formats
 - **Maintains durable state** through Temporal workflows
 
-### Key Features
-
-- ✅ **Multi-Product Support:** Universal platform for Pumps, Desktop Computers, and more
-- ✅ **Conflict Resolution:** Proactive detection with trade-off analysis and alternatives
-- ✅ **AI Re-Ranking:** GPT-4o-powered candidate ranking for optimal recommendations
-- ✅ **Smart Warnings:** Non-repetitive, context-aware conflict notifications
-- ✅ **Temporal Orchestration:** Durable execution with automatic retries
-- ✅ **Test Coverage:** 100% scenario pass rate with exact price validation (±$1)
-- ✅ **Production Ready:** 98% compliance with original specification
-
 ## Architecture
 
 ```
@@ -43,7 +33,7 @@ This project implements a production-ready CPQ system that:
              │
              v
 ┌─────────────────────────────────────────┐
-│    AI Agent (GPT-4 + Tool Calling)      │
+│    AI Agent (GPT-4o + Tool Calling)      │
 ├─────────────────────────────────────────┤
 │  Tools: search_catalog, validate,       │
 │         price_calc, bom_expand,         │
@@ -233,11 +223,53 @@ python demo.py --auto --product computers --scenario 2
 python demo.py --interactive --product pumps --customer "Acme" --contact "John"
 ```
 
-#### Workflow CLI (Full Temporal Integration)
+#### Temporal Workflow Mode (Durable Execution)
+
+**Three Modes Available:**
+
 ```bash
-# Using Temporal workflow
-python src/cli/start_quote.py --customer "Acme Co" --contact "John" --product pumps --scenario 1
+# Quick mode - Pre-filled requirements (no conversation)
+python demo_temporal.py --quick --product pumps --scenario 1
+
+# Auto mode - AI-generated conversation → workflow
+python demo_temporal.py --auto --product pumps --scenario 1 [--no-wait]
+
+# Interactive mode - You type responses → workflow  
+python demo_temporal.py --interactive --product pumps --customer "Acme" --contact "John"
+
+# List available scenarios
+python demo_temporal.py --list-scenarios --product pumps
 ```
+
+**demo_temporal.py Flags:**
+- `--product <type>` - Product type: `pumps` or `computers` (REQUIRED)
+- **Mode Selection (choose one):**
+  - `--quick` - Use pre-filled requirements (fastest)
+  - `--auto` - AI conversation before workflow
+  - `--interactive` - User types responses before workflow
+- `--scenario <number>` - Required for `--quick` and `--auto` (1-4 for pumps, 1-3 for computers)
+- `--customer <name>` - Required for `--interactive`
+- `--contact <name>` - Required for `--interactive`
+- `--no-wait` - Disable "Press Enter" prompts in `--auto` mode (for CI/CD)
+- `--list-scenarios` - Display all available scenarios
+
+**Mode Comparison:**
+| Feature | Quick | Auto | Interactive |
+|---------|-------|------|-------------|
+| Conversation | None | AI-generated | User types |
+| Speed | Fastest | Medium | Slowest |
+| Use Case | CI/CD, Testing | Demos | Training |
+
+**Key Differences - demo.py vs demo_temporal.py:**
+| Feature | demo.py | demo_temporal.py |
+|---------|---------|------------------|
+| Execution | Direct Python | Temporal Workflow |
+| State Management | In-memory | Durable (persisted) |
+| Retries | Manual | Automatic (3 attempts) |
+| Monitoring | Console logs | Temporal Web UI |
+| Modes | Interactive + Auto | Quick + Auto + Interactive |
+| Use Case | Development | Production/Reliability |
+
 
 ## Test Scenarios
 
@@ -289,70 +321,6 @@ python src/cli/start_quote.py --customer "Acme Co" --contact "John" --product pu
 - **Option 1:** High-end - $2,880 (unnecessary expense)
 - **Option 2:** Mid-tier - $742 (perfect, **saves $2,138!**) ✅
 
-## Advanced Features
-
-### Conflict Resolution
-
-The system proactively detects conflicts and presents alternatives:
-
-**Example: Pump Voltage Limitation**
-```
-User: "75 GPM, 230V power"
-⚠️  WARNING: 230V limits to 3HP (may need 5HP for this flow)
-
-Options:
-- Option 1: 3HP, 230V - $1,412 (within power, reduced flow)
-- Option 2: 5HP, 460V - $1,732 (requires electrical upgrade)
-
-Trade-off: +$320 for full performance vs. accept limitation
-```
-
-**Example: Computer Performance Mismatch**
-```
-User: "Office work, high-end performance"
-⚠️  WARNING: High-end overkill for office (save $2,138!)
-
-Options:
-- Option 1: High-end - $2,880 (unnecessary expense)
-- Option 2: Mid-tier - $742 (perfect for office, huge savings!)
-
-Trade-off: Save $2,138 with zero performance impact for office tasks
-```
-
-### AI-Powered Re-Ranking
-
-When presenting options, GPT-4o analyzes:
-- Customer requirements
-- Budget constraints
-- Performance trade-offs
-- Cost-benefit ratios
-
-Results: 2-4 ranked candidates with clear explanations.
-
-### Smart Warning Management
-
-- **Shows once:** Warnings appear only when requirements change
-- **Context-aware:** Tracks what's been shown to avoid nagging
-- **Actionable:** Each warning includes concrete alternatives
-
-## Running Tests
-
-```bash
-# Run all tests (100% pass rate)
-pytest tests/ -v
-
-# Specific test suites
-pytest tests/test_data_loading.py -v     # Data loading
-pytest tests/test_tools.py -v            # Business tools  
-pytest tests/test_agent.py -v            # Agent logic
-pytest tests/test_workflow.py -v         # Workflows (requires Temporal)
-
-# End-to-end scenarios (exact config & price validation)
-pytest tests/test_e2e_scenarios.py -v
-
-# Quick validation
-python direct_demo.py   # All 5 scenarios in ~2 minutes
-```
 
 **Test Coverage:**
 - Unit Tests: 54 tests
@@ -456,22 +424,8 @@ cpq-agent/
 - **Discount:** Default 20% (configurable per product)
 - **Net Price:** List Price × (1 - Discount%)
 
-## Assessment Compliance
 
-**Status:** ✅ **98% Compliance with Original Specification**
-
-| Requirement | Status | Notes |
-|------------|--------|-------|
-| Temporal Workflow | ✅ 100% | Full implementation with 6 activities |
-| Test Scenarios (S1, S2, S3) | ✅ 100% | All pass with exact prices (±$1) |
-| Business Rules | ✅ 100% | All constraints enforced |
-| Tools (5 core) | ✅ 100% | All implemented + bonus features |
-| Data Files | ✅ 100% | Exact format match |
-| Canvas Output | ✅ 95% | Matches spec (minor field additions) |
-| CLI Interface | ✅ 95% | Python-based (functionally equivalent) |
-| Documentation | ✅ 90% | ADR now included |
-
-**Bonus Features (Not in Original Spec):**
+**Bonus Features :**
 - ⭐ Multi-product support (Pumps + Computers)
 - ⭐ Conflict resolution with trade-off analysis
 - ⭐ AI-powered candidate re-ranking
@@ -480,38 +434,6 @@ cpq-agent/
 
 See [ADR 0001](docs/adr/0001-use-agent-and-temporal.md) for detailed architecture decisions.
 
-## Generated Quote Files
-
-Each quote generates two files in `runs/`:
-
-### JSON Format (`runs/quote-<timestamp>.json`)
-```json
-{
-  "product_type": "pumps",
-  "customer": {"name": "John", "company": "Acme Co"},
-  "requirements": {...},
-  "configuration": {...},
-  "bom": [...],
-  "pricing": {
-    "list_total": 2385.0,
-    "discount_pct": 20.0,
-    "net_total": 1908.0
-  },
-  "rationale": "...",
-  "open_questions": [],
-  "next_steps": [...]
-}
-```
-
-### Markdown Format (`runs/quote-<timestamp>.md`)
-Professional quote with:
-- Customer information
-- Requirements summary
-- Configuration details
-- BOM table with SKUs and prices
-- Pricing breakdown
-- Rationale explanation
-- Next steps
 
 ## Monitoring
 
@@ -626,69 +548,3 @@ python direct_demo.py
 3. Add/update tests
 4. Run full test suite
 5. Update documentation
-
-### Adding New Activities
-
-1. Define in `src/workflows/activities.py`
-2. Add to `QuoteWorkflow` sequence
-3. Register in worker
-4. Add tests
-5. Update ADR if architecture changes
-
-## Performance
-
-- **Average Quote Time:** 15-30 seconds
-- **LLM Calls:** 3-6 per quote (depends on conversation)
-- **Workflow Duration:** 5-10 seconds (deterministic steps)
-- **Conflict Detection:** <100ms
-- **Test Suite:** ~2 minutes (all 61 tests)
-
-## Security
-
-- ✅ API keys in environment variables (not committed)
-- ✅ Input validation on all requirements
-- ✅ Constraint validation before configuration
-- ✅ No SQL injection (using local files)
-- ✅ No code execution from user input
-
-## Future Enhancements
-
-See [ADR 0001](docs/adr/0001-use-agent-and-temporal.md) for detailed roadmap.
-
-**Near-term:**
-- Additional product types (HVAC, Lighting)
-- Real-time inventory integration
-- Multi-currency support
-- Advanced cost optimization
-
-**Long-term:**
-- Web UI and mobile apps
-- CRM/ERP integration
-- Real-time collaboration
-- ML-powered demand forecasting
-
-## Documentation
-
-- **Architecture:** [ADR 0001](docs/adr/0001-use-agent-and-temporal.md)
-- **Architecture Overview:** [CPQ_AGENT_ARCHITECTURE.md](CPQ_AGENT_ARCHITECTURE.md)
-- **AI Re-Ranking:** [AI_RERANKING_IMPLEMENTATION.md](AI_RERANKING_IMPLEMENTATION.md)
-- **Test Scenarios:** [tests/test_e2e_scenarios.py](tests/test_e2e_scenarios.py)
-
-## License
-
-MIT
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make changes with tests
-4. Ensure all tests pass (`pytest tests/ -v`)
-5. Update documentation
-6. Submit pull request
-
-**Code Standards:**
-- Follow PEP 8
-- Add docstrings to all functions
-- Write tests for new features
-- Update README for user-facing changes

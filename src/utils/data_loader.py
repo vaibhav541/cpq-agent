@@ -7,59 +7,79 @@ from pathlib import Path
 from typing import Dict, Any
 
 
-# Get the data directory path
-DATA_DIR = Path(__file__).parents[2] / "data"
+# Get the base data directory path
+BASE_DATA_DIR = Path(__file__).parents[2] / "data"
 
 
-def load_catalog() -> pd.DataFrame:
+def load_catalog(product_type: str = "pumps") -> pd.DataFrame:
     """
     Load product catalog from CSV.
+    
+    Args:
+        product_type: Product type (pumps, computers, etc.)
     
     Returns:
         DataFrame with columns: family, min_gpm, max_gpm, max_head_ft, max_hp, base_note
     """
-    return pd.read_csv(DATA_DIR / "catalog.csv")
+    data_dir = BASE_DATA_DIR / product_type
+    return pd.read_csv(data_dir / "catalog.csv")
 
 
-def load_options() -> pd.DataFrame:
+def load_options(product_type: str = "pumps") -> pd.DataFrame:
     """
     Load configuration options from CSV.
+    
+    Args:
+        product_type: Product type (pumps, computers, etc.)
     
     Returns:
         DataFrame with columns: option_type, option_value, constraints, price_adder
     """
-    return pd.read_csv(DATA_DIR / "options.csv")
+    data_dir = BASE_DATA_DIR / product_type
+    return pd.read_csv(data_dir / "options.csv")
 
 
-def load_flow_head_map() -> pd.DataFrame:
+def load_flow_head_map(product_type: str = "pumps") -> pd.DataFrame:
     """
     Load flow head mapping data from CSV.
+    
+    Args:
+        product_type: Product type (pumps, computers, etc.)
     
     Returns:
         DataFrame with columns: gpm_range, head_range, family, motor_hp, impeller_code
     """
-    return pd.read_csv(DATA_DIR / "flow_head_map.csv")
+    data_dir = BASE_DATA_DIR / product_type
+    return pd.read_csv(data_dir / "flow_head_map.csv")
 
 
-def load_bom_rules() -> Dict[str, Any]:
+def load_bom_rules(product_type: str = "pumps") -> Dict[str, Any]:
     """
     Load BOM rules from JSON.
+    
+    Args:
+        product_type: Product type (pumps, computers, etc.)
     
     Returns:
         Dictionary containing base_components, impellers, motors, seal_kits, mounts, etc.
     """
-    with open(DATA_DIR / "bom_rules.json", "r") as f:
+    data_dir = BASE_DATA_DIR / product_type
+    with open(data_dir / "bom_rules.json", "r") as f:
         return json.load(f)
 
 
-def load_pricing_rules() -> Dict[str, Any]:
+def load_pricing_rules(product_type: str = "pumps") -> Dict[str, Any]:
     """
     Load pricing rules from JSON.
+    
+    Args:
+        product_type: Product type (pumps, computers, etc.)
     
     Returns:
         Dictionary containing default_discount_pct and other pricing rules
     """
-    with open(DATA_DIR / "pricing_rules.json", "r") as f:
+    data_dir = BASE_DATA_DIR / product_type
+    with open(data_dir / "pricing_rules.json", "r") as f:
         return json.load(f)
 
 

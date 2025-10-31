@@ -366,24 +366,28 @@ def build_rationale(requirements: Dict[str, Any], configuration: Dict[str, Any])
     )
     
     # Mount selection
-    if configuration['mount'] == 'CloseCoupled':
+    mount = configuration.get('mount', 'CloseCoupled')
+    if mount == 'CloseCoupled':
         parts.append(
-            f"close-coupled mounting acceptable at {configuration['motor_hp']} HP"
+            f"close-coupled mounting acceptable at {configuration.get('motor_hp', 'N/A')} HP"
         )
     else:
         parts.append(
-            f"base mounting required for {configuration['motor_hp']} HP motor"
+            f"base mounting required for {configuration.get('motor_hp', 'N/A')} HP motor"
         )
     
     # Seal selection
-    if configuration['seal_type'] == 'Mechanical':
+    seal_type = configuration.get('seal_type', 'Packing')
+    if seal_type == 'Mechanical':
         parts.append("mechanical seal for low maintenance")
     else:
         parts.append("packing seal for cost optimization")
     
     # Material selection
-    if configuration['material'] == 'Stainless':
-        if configuration['atex']:
+    material = configuration.get('material', 'CastIron')
+    atex = configuration.get('atex', False)
+    if material == 'Stainless':
+        if atex:
             parts.append("stainless steel required for ATEX certification")
         else:
             parts.append("stainless steel for fluid compatibility")
@@ -391,7 +395,8 @@ def build_rationale(requirements: Dict[str, Any], configuration: Dict[str, Any])
         parts.append("cast iron for cost effectiveness")
     
     # Voltage/power
-    if configuration['voltage'] == '230V_1ph':
+    voltage = configuration.get('voltage', '230V_1ph')
+    if voltage == '230V_1ph':
         parts.append("single-phase power compatible with motor size")
     else:
         parts.append("three-phase power for higher horsepower motor")

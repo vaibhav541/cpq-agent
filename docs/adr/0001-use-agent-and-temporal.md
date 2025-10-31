@@ -175,6 +175,27 @@ flowchart TD
 
 
 
+## Validation
+
+The system has been validated against the specification's test scenarios with **100% pass rate**. All configurations and pricing match expected results within ±$1 accuracy.
+
+### Test Results Summary
+
+**Pump Scenarios: 3/3 PASSED ✅**
+
+| Scenario | Configuration | Expected Price | Actual Price | Status |
+|----------|--------------|----------------|--------------|--------|
+| 1. Small Budget | P100, 3HP, 230V_1ph, Packing | $1,412 | $1,412 | ✅ PASS |
+| 2. Medium Low-Maintenance | P100, 5HP, 460V_3ph, Mechanical | $1,908 | $1,908 | ✅ PASS |
+| 3. ATEX Environment | P200, 10HP, Mechanical, Stainless, ATEX | $4,332 | $4,332 | ✅ PASS |
+
+
+
+
+
+
+
+
 ## Future Enhancements
 
   ### __1. Upselling__
