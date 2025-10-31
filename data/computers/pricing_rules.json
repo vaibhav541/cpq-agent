@@ -1,0 +1,14 @@
+{
+  "default_discount_pct": 10,
+  "bulk_discount": {
+    "description": "Volume discount for 5+ units",
+    "threshold": 5,
+    "discount_pct": 15
+  },
+  "seasonal_promotions": {
+    "black_friday": {
+      "discount_pct": 20,
+      "applies_to": ["gaming", "content_creation"]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "cpus": {
+    "AMD Ryzen 5 7600": {"sku": "CPU-AMD-R5-7600", "price": 199},
+    "AMD Ryzen 7 7700": {"sku": "CPU-AMD-R7-7700", "price": 329},
+    "AMD Ryzen 7 7800X3D": {"sku": "CPU-AMD-R7-7800X3D", "price": 449},
+    "AMD Ryzen 9 7900X": {"sku": "CPU-AMD-R9-7900X", "price": 549},
+    "AMD Ryzen 9 7950X": {"sku": "CPU-AMD-R9-7950X", "price": 699},
+    "AMD Ryzen 9 7950X3D": {"sku": "CPU-AMD-R9-7950X3D", "price": 699},
+    "Intel i3-13100": {"sku": "CPU-INTEL-I3-13100", "price": 143},
+    "Intel i5-13400": {"sku": "CPU-INTEL-I5-13400", "price": 221},
+    "AMD Threadripper 7970X": {"sku": "CPU-AMD-TR-7970X", "price": 2499}
+  },
+  "gpus": {
+    "Integrated": {"sku": "GPU-INTEGRATED", "price": 0},
+    "RTX 3060": {"sku": "GPU-NVIDIA-RTX3060", "price": 329},
+    "RTX 4060": {"sku": "GPU-NVIDIA-RTX4060", "price": 299},
+    "RTX 4070": {"sku": "GPU-NVIDIA-RTX4070", "price": 599},
+    "RTX 4080": {"sku": "GPU-NVIDIA-RTX4080", "price": 1199},
+    "RTX 4090": {"sku": "GPU-NVIDIA-RTX4090", "price": 1599}
+  },
+  "motherboards": {
+    "AM5": {"sku": "MB-AM5-B650", "desc": "B650 Motherboard AM5", "price": 179},
+    "LGA1700": {"sku": "MB-INTEL-B760", "desc": "B760 Motherboard LGA1700", "price": 149},
+    "sTR5": {"sku": "MB-TRX50", "desc": "TRX50 Motherboard sTR5", "price": 699}
+  },
+  "ram": {
+    "8GB": {"sku": "RAM-DDR5-8GB", "desc": "8GB DDR5 RAM", "price": 35},
+    "16GB": {"sku": "RAM-DDR5-16GB", "desc": "16GB DDR5 RAM", "price": 65},
+    "32GB": {"sku": "RAM-DDR5-32GB", "desc": "32GB DDR5 RAM", "price": 120},
+    "64GB": {"sku": "RAM-DDR5-64GB", "desc": "64GB DDR5 RAM", "price": 230},
+    "128GB": {"sku": "RAM-DDR5-128GB", "desc": "128GB DDR5 RAM", "price": 450}
+  },
+  "storage": {
+    "SATA SSD|500GB": {"sku": "SSD-SATA-500GB", "desc": "500GB SATA SSD", "price": 40},
+    "NVMe|500GB": {"sku": "SSD-NVME-500GB", "desc": "500GB NVMe SSD", "price": 55},
+    "NVMe|1000GB": {"sku": "SSD-NVME-1TB", "desc": "1TB NVMe SSD", "price": 90},
+    "NVMe|2000GB": {"sku": "SSD-NVME-2TB", "desc": "2TB NVMe SSD", "price": 160},
+    "NVMe Gen4|2000GB": {"sku": "SSD-NVME4-2TB", "desc": "2TB NVMe Gen4 SSD", "price": 200},
+    "NVMe Gen4|4000GB": {"sku": "SSD-NVME4-4TB", "desc": "4TB NVMe Gen4 SSD", "price": 380}
+  },
+  "psu": {
+    "450W": {"sku": "PSU-450W", "desc": "450W 80+ Bronze PSU", "price": 45},
+    "550W": {"sku": "PSU-550W", "desc": "550W 80+ Bronze PSU", "price": 60},
+    "650W": {"sku": "PSU-650W", "desc": "650W 80+ Gold PSU", "price": 85},
+    "750W": {"sku": "PSU-750W", "desc": "750W 80+ Gold PSU", "price": 110},
+    "850W": {"sku": "PSU-850W", "desc": "850W 80+ Gold PSU", "price": 140},
+    "1000W": {"sku": "PSU-1000W", "desc": "1000W 80+ Platinum PSU", "price": 200}
+  },
+  "cases": {
+    "tower": {"sku": "CASE-ATX-TOWER", "desc": "ATX Tower Case", "price": 75},
+    "mini": {"sku": "CASE-MINI-ITX", "desc": "Mini ITX Case", "price": 90},
+    "micro": {"sku": "CASE-MICRO-ATX", "desc": "Micro ATX Case", "price": 65}
+  },
+  "cooling": {
+    "air": {"sku": "COOL-AIR-TOWER", "desc": "Air Tower Cooler", "price": 35},
+    "aio": {"sku": "COOL-AIO-240MM", "desc": "240mm AIO Liquid Cooler", "price": 90},
+    "premium_aio": {"sku": "COOL-AIO-360MM", "desc": "360mm AIO Liquid Cooler", "price": 140}
+  },
+  "os": {
+    "windows": {"sku": "OS-WIN11-HOME", "desc": "Windows 11 Home", "price": 139}
+  },
+  "peripherals": {
+    "basic": {"sku": "KBM-BASIC", "desc": "Basic Keyboard & Mouse", "price": 25},
+    "gaming": {"sku": "KBM-GAMING-RGB", "desc": "RGB Gaming Keyboard & Mouse", "price": 120}
+  }
+}

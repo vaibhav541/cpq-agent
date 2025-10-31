@@ -1,0 +1,5 @@
+gpm_range,head_range,family,motor_hp,impeller_code
+20-50,40-80,P100,3,IMP-100-S
+51-80,80-120,P100,5,IMP-120-M
+81-119,60-140,P200,7.5,IMP-140-L
+120-150,100-180,P200,10,IMP-180-XL

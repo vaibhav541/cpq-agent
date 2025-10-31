@@ -1,0 +1,16 @@
+component_type,component_name,socket_type,tdp,price,vram_gb,cores
+cpu,AMD Ryzen 5 7600,AM5,65,199,,6
+cpu,AMD Ryzen 7 7700,AM5,65,329,,8
+cpu,AMD Ryzen 7 7800X3D,AM5,120,449,,8
+cpu,AMD Ryzen 9 7900X,AM5,170,549,,12
+cpu,AMD Ryzen 9 7950X,AM5,170,699,,16
+cpu,AMD Ryzen 9 7950X3D,AM5,120,699,,16
+cpu,Intel i3-13100,LGA1700,60,143,,4
+cpu,Intel i5-13400,LGA1700,65,221,,10
+cpu,AMD Threadripper 7970X,sTR5,350,2499,,32
+gpu,Integrated,,,0,0,
+gpu,RTX 3060,,,170,329,12,
+gpu,RTX 4060,,,115,299,8,
+gpu,RTX 4070,,,200,599,12,
+gpu,RTX 4080,,,320,1199,16,
+gpu,RTX 4090,,,450,1599,24,

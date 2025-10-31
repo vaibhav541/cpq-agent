@@ -1,0 +1,141 @@
+product_type: pumps
+display_name: "Industrial Pumps"
+description: "Industrial centrifugal pumps for water and chemical applications"
+version: "1.0"
+selection_strategy: custom
+selection_logic: "logic.selection"
+
+# Requirements to collect from customer
+requirements:
+  gpm:
+    description: "Flow rate in gallons per minute"
+    type: float
+    required: true
+    min: 20
+    max: 150
+  
+  head_ft:
+    description: "Head pressure in feet"
+    type: float
+    required: true
+    min: 40
+    max: 180
+  
+  fluid:
+    description: "Type of fluid being pumped"
+    type: string
+    required: true
+  
+  power_available:
+    description: "Available electrical power"
+    type: choice
+    required: true
+    choices:
+      - "230V_1ph"
+      - "460V_3ph"
+  
+  environment:
+    description: "Operating environment classification"
+    type: choice
+    required: true
+    choices:
+      - "ATEX"
+      - "non-ATEX"
+  
+  material_pref:
+    description: "Material preference for pump construction"
+    type: choice
+    required: false
+    choices:
+      - "CastIron"
+      - "Stainless"
+  
+  maintenance_bias:
+    description: "Customer priority: budget vs low maintenance"
+    type: choice
+    required: false
+    choices:
+      - "budget"
+      - "low_maintenance"
+  
+  max_hp:
+    description: "Maximum motor HP constraint (from user decision or power limitation)"
+    type: float
+    required: false
+    min: 1
+    max: 20
+
+# Business constraints to enforce
+constraints:
+  - id: voltage_hp_230v
+    description: "230V single-phase power requires motor ≤ 3 HP"
+    rule: "voltage == '230V_1ph' -> motor_hp <= 3"
+    severity: critical
+    prompt_guidance: |
+      230V single-phase power only supports motors up to 3 HP due to 
+      electrical limitations. For motors 5 HP and above, 460V three-phase 
+      power is required.
+  
+  - id: voltage_hp_460v
+    description: "460V three-phase power requires motor ≥ 5 HP"
+    rule: "voltage == '460V_3ph' -> motor_hp >= 5"
+    severity: critical
+    prompt_guidance: |
+      460V three-phase power is designed for motors 5 HP and above.
+      For smaller motors (3 HP), use 230V single-phase power.
+  
+  - id: mount_hp
+    description: "Close-coupled mount requires motor ≤ 7.5 HP"
+    rule: "mount == 'CloseCoupled' -> motor_hp <= 7.5"
+    severity: error
+    prompt_guidance: |
+      Close-coupled mounting is only suitable for motors up to 7.5 HP.
+      Larger motors require base mounting for proper support and alignment.
+  
+  - id: atex_material
+    description: "ATEX certification requires stainless steel construction"
+    rule: "atex == true -> material == 'Stainless'"
+    severity: critical
+    prompt_guidance: |
+      ATEX-certified pumps must use stainless steel construction
+      to meet hazardous area safety requirements.
+  
+  - id: atex_seal
+    description: "ATEX certification requires mechanical seals"
+    rule: "atex == true -> seal_type == 'Mechanical'"
+    severity: critical
+    prompt_guidance: |
+      ATEX-certified pumps must use mechanical seals to prevent
+      leakage in hazardous environments.
+  
+  - id: atex_voltage
+    description: "ATEX certification requires 460V three-phase power"
+    rule: "atex == true -> voltage == '460V_3ph'"
+    severity: critical
+    prompt_guidance: |
+      ATEX-certified pumps require 460V three-phase power for
+      explosion-proof electrical systems.
+  
+  - id: atex_mount
+    description: "ATEX certification requires base mounting"
+    rule: "atex == true -> mount == 'Base'"
+    severity: critical
+    prompt_guidance: |
+      ATEX-certified pumps require base mounting to ensure proper
+      grounding and bonding in hazardous areas.
+  
+  - id: atex_motor_size
+    description: "ATEX certification requires motor ≥ 5 HP"
+    rule: "atex == true -> motor_hp >= 5"
+    severity: critical
+    prompt_guidance: |
+      ATEX certification requires motors of 5 HP or larger to meet
+      hazardous area classifications.
+
+# Data file locations (relative to project root)
+data_files:
+  catalog: "data/pumps/catalog.csv"
+  selection_map: "data/pumps/flow_head_map.csv"
+  options: "data/pumps/options.csv"
+  bom_rules: "data/pumps/bom_rules.json"
+  pricing: "data/pumps/pricing_rules.json"

@@ -1,0 +1,11 @@
+usage_type,performance_level,cpu,gpu,ram_gb,storage_type,storage_gb,base_price
+gaming,mid,AMD Ryzen 5 7600,RTX 4060,16,NVMe,500,1200
+gaming,high,AMD Ryzen 7 7800X3D,RTX 4070,32,NVMe,1000,2000
+gaming,extreme,AMD Ryzen 9 7950X3D,RTX 4090,64,NVMe Gen4,2000,4200
+office,entry,Intel i3-13100,Integrated,8,SATA SSD,500,450
+office,mid,Intel i5-13400,Integrated,16,NVMe,500,700
+office,high,AMD Ryzen 9 7950X,RTX 4080,64,NVMe Gen4,2000,2880
+development,mid,AMD Ryzen 7 7700,RTX 3060,32,NVMe,1000,1500
+development,high,AMD Ryzen 9 7900X,RTX 4070,64,NVMe,2000,2500
+content_creation,high,AMD Ryzen 9 7950X,RTX 4080,64,NVMe Gen4,2000,3200
+content_creation,extreme,AMD Threadripper 7970X,RTX 4090,128,NVMe Gen4,4000,5500

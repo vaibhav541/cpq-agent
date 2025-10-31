@@ -1,0 +1,119 @@
+product_type: computers
+display_name: "Desktop Computers"
+description: "Custom desktop computer configurations for gaming, office, and development"
+version: "1.0"
+selection_strategy: custom
+selection_logic: "logic.selection"
+
+# Requirements to collect from customer
+requirements:
+  usage_type:
+    description: "Primary use case for the computer"
+    type: choice
+    required: true
+    choices:
+      - "gaming"
+      - "office"
+      - "development"
+      - "content_creation"
+  
+  performance_level:
+    description: "Desired performance tier"
+    type: choice
+    required: true
+    choices:
+      - "entry"
+      - "mid"
+      - "high"
+      - "extreme"
+  
+  budget:
+    description: "Maximum budget in USD"
+    type: float
+    required: true
+    min: 400
+    max: 5000
+  
+  form_factor:
+    description: "Case size preference"
+    type: choice
+    required: false
+    default: "tower"
+    choices:
+      - "tower"
+      - "mini"
+      - "micro"
+  
+  storage_size:
+    description: "Minimum storage capacity in GB"
+    type: int
+    required: false
+    default: 500
+    min: 250
+    max: 4000
+  
+  rgb_lighting:
+    description: "Include RGB lighting"
+    type: choice
+    required: false
+    default: "no"
+    choices:
+      - "yes"
+      - "no"
+
+# Business constraints to enforce
+constraints:
+  - id: budget_minimum
+    description: "Budget must be at least $400"
+    rule: "budget >= 400"
+    severity: error
+    prompt_guidance: |
+      The minimum budget for a functional desktop computer is $400.
+      Below this, we cannot provide a reliable configuration.
+  
+  - id: gaming_performance
+    description: "Gaming builds require mid-tier or better performance"
+    rule: "usage_type == 'gaming' -> (performance_level != 'entry')"
+    severity: error
+    prompt_guidance: |
+      Entry-level performance is not suitable for gaming.
+      Gaming requires at least mid-tier components for acceptable frame rates.
+  
+  - id: content_creation_performance
+    description: "Content creation requires high-tier or extreme performance"
+    rule: "usage_type == 'content_creation' -> (performance_level == 'high' OR performance_level == 'extreme')"
+    severity: error
+    prompt_guidance: |
+      Content creation (video editing, 3D rendering) requires high-performance
+      components. Mid and entry-tier systems will have unacceptable render times.
+  
+  - id: extreme_budget
+    description: "Extreme performance requires budget >= $3500"
+    rule: "performance_level == 'extreme' -> budget >= 3500"
+    severity: error
+    prompt_guidance: |
+      Extreme performance components (RTX 4090, AMD 7950X3D, 64GB RAM)
+      require a minimum budget of $3500.
+  
+  - id: high_performance_budget
+    description: "High performance requires budget >= $1800"
+    rule: "performance_level == 'high' -> budget >= 1800"
+    severity: error
+    prompt_guidance: |
+      High-performance builds with premium CPUs and GPUs
+      require at least $1800 to source quality components.
+  
+  - id: mini_form_factor_cooling
+    description: "Mini form factor limits to entry/mid performance"
+    rule: "form_factor == 'mini' -> (performance_level == 'entry' OR performance_level == 'mid')"
+    severity: warning
+    prompt_guidance: |
+      Mini cases have limited cooling capacity. High and extreme performance
+      components may thermal throttle in small form factors.
+
+# Data file locations (relative to project root)
+data_files:
+  catalog: "data/computers/catalog.csv"
+  component_specs: "data/computers/component_specs.csv"
+  bom_rules: "data/computers/bom_rules.json"
+  pricing: "data/computers/pricing_rules.json"
